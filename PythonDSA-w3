@@ -1,0 +1,15 @@
+def expanding(l):
+  diffs = [abs(l[i+1]-l[i]) for i in range(len(l)-1)]
+  for i in range(len(diffs)-1):
+    if diffs[i]>=diffs[i+1]:
+      return False 
+  return True
+
+def sumsquare(arr):
+  odd = sum(x**2 for x in arr if x%2!=0)
+  even= sum(x**2 for x in arr if x%2==0)
+  return [odd,even]
+
+
+def transpose(m):
+  return [list(rows) for rows in zip(*m)]
