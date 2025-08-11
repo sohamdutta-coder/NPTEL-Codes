@@ -1,0 +1,26 @@
+def histogram(l):
+  from collections import Counter
+  count = Counter(l)
+  
+  return sorted(count.items(), key=lambda x:(x[1],x[0]))
+
+
+def transcript(coursedetails, studentdetails, grades):
+  course_dict =  dict(coursedetails)
+  student_dict = dict(studentdetails)
+  
+  result={}
+  
+  for roll,course,grade in grades:
+    if roll not in result:
+      result[roll]=[]
+    result[roll].append((course,course_dict[course],grade))
+    
+  for roll in result:
+    result[roll].sort(key=lambda x:x[0])
+    
+  final_list = []
+  for roll in sorted(result.keys()):
+    final_list.append((roll,student_dict[roll],result[roll]))
+    
+  return final_list
