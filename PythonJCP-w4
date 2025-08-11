@@ -1,0 +1,62 @@
+Week 4 : Programming Assignment 1
+def list_util(L, command):
+  if command == "is_empty":
+  	return len(L)==0
+  
+  elif command == "first":
+    return L[0] if L else None
+  
+  elif command == "last":
+    return L[-1] if L else None
+  
+  elif command == "init":
+    return L[:-1] if L else []
+  
+  elif command == "rest":
+    if not L:
+      return None
+    return L[1:]
+  
+Week 4 : Programming Assignment 2
+def is_perfect(num):
+  # your code goes here
+  if num<=0:
+    return False
+  
+  divisors_sum = 0
+  for i in range(1,num):
+    if num%i==0:
+      divisors_sum+=i
+      
+   
+  return divisors_sum==num
+
+
+Week 4 : Programming Assignment 3
+def birthday_twins(names_str, dates_str):
+    names = names_str.split(",")
+    dates = list(map(int, dates_str.split(",")))
+    
+    common = []
+    
+    for i in range(len(names)):
+        for j in range(i + 1, len(names)):
+            if dates[i] == dates[j]:
+                pair = sorted([names[i], names[j]])  # sort inside pair
+                common.append(pair)
+    
+    # Sort all pairs alphabetically by first name, then by second
+    common.sort(key=lambda x: (x[0], x[1]))
+    
+    for idx, pair in enumerate(common):
+        if idx != len(common) - 1:
+            print(f"{pair[0]},{pair[1]}")
+        else:
+            print(f"{pair[0]},{pair[1]}", end="")
+
+# Read inputs
+names_str = input().strip()
+dates_str = input().strip()
+
+# Call function
+birthday_twins(names_str, dates_str)
